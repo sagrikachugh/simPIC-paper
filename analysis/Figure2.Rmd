@@ -35,7 +35,7 @@ options(scipen = 999)
 Loading example data form PBMC10k
 
 ```{r}
-p <- readRDS("../data/Figure2/pbmc10k_cd8effector.rds")
+p <- readRDS("../data/Figure2/pbmc10k_cd8effector_xz.rds")
 ```
 
 ### Setting plot aesthetics

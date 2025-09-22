@@ -1,0 +1,22 @@
+name: "simPIC"
+output_dir: "../docs"
+navbar:
+  title: "simPIC"
+  left:
+    - text: "Home"
+      href: index.html
+    - text: "Key characteristics comparison"
+      href: Figure2.html
+    - text: "Metrics"
+      href: Figure3.html
+    - text: "Time & memory"
+      href: Figure4.html
+  right:
+    - icon: fa-github
+      href:
+output: 
+  distill::distill_article:
+    toc: true
+    toc_depth: 2
+    code_folding: true
+

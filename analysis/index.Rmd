@@ -1,5 +1,5 @@
 ---
-title: "simPIC: flexible simulation of paired-insertion counts for single-cell ATAC sequencing data"
+title: "simPIC: flexible simulation of single-cell ATAC-seq paired-insertion counts from individuals to populations"
 output: 
   distill::distill_article:
     toc: true

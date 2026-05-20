@@ -5,12 +5,14 @@ navbar:
   left:
     - text: "Home"
       href: index.html
-    - text: "Key characteristics comparison"
-      href: Figure2.html
-    - text: "Metrics"
+    - text: "Figure 3"
       href: Figure3.html
-    - text: "Time & memory"
+    - text: "Figure 4"
       href: Figure4.html
+    - text: "Figure 5"
+      href: Figure5.html
+    - text: "Figure 6"
+      href: Figure6.html
   right:
     - icon: fa-github
       href:
@@ -19,4 +21,3 @@ output:
     toc: true
     toc_depth: 2
     code_folding: true
-

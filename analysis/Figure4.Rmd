@@ -1,238 +1,240 @@
 ---
-title: "Time & memory"
-author: 
+title: "Figure 4: Quantitative benchmarking summary"
+author:
   - name: "Sagrika Chugh"
     affiliation: "University of Melbourne & St. Vincent's Institute of Medical Research"
-output: 
-  distill::distill_article:
+output:
+  html_document:
     toc: true
     toc_depth: 2
-    code_folding: true
-editor_options: 
-  markdown: 
+    code_folding: show
+editor_options:
+  markdown:
     wrap: sentence
 ---
 
 ### Overview
-This script shows how to generate run time and memory figure for simPIC.\
 
+This document reproduces the manuscript Figure 4 panels from the processed benchmarking tables provided with this repository.\\
+Panel A summarizes overall simulator performance across cell types using the overall composite rank, where lower ranks indicate better agreement with real data.\\
+Panel B shows paired comparisons between each simPIC variant and competing methods on matched cell types.
+
+All inputs used below are stored in `data/Figure4`.
+The code prints the plots in the knitted document and does not save any figures or intermediate files.
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
-library(ggplot2)
-library(patchwork)
-library(dplyr)
-library(readxl)
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+knitr::opts_knit$set(root.dir = normalizePath(".."))
+
+suppressPackageStartupMessages({
+  library(ggplot2)
+  library(dplyr)
+  library(readr)
+  library(forcats)
+  library(patchwork)
+  library(ggbeeswarm)
+})
+
 options(scipen = 999)
 ```
 
-### Run time and memory
-Load table from data/Figure4
+### Load Data
 
-```{r}
-avgdf <- read.table("../data/Figure4/Figure4.txt", header = T)
+```{r load-data}
+overall_composite <- read_csv(
+  "data/Figure4/overall_composite_rank.csv",
+  show_col_types = FALSE
+)
 
-averages <- avgdf %>%
-    group_by(nCells, nPeaks) %>%
-    summarise(AvgExecutionTime = mean(ExecutionTime),
-              AvgMemoryUsage = mean(MemoryUsage),
-              SDExecutionTime = sd(ExecutionTime),
-              SDMemoryUsage = sd(MemoryUsage))
+paired_results <- read_csv(
+  "data/Figure4/panelB_paired_results.csv",
+  show_col_types = FALSE
+)
 ```
 
-## Plots
+### Plot Settings
 
-Build six panels: \
-(a) Run time vs nCells (colored by nPeaks; mean ± SD).
-\
-(b) Memory vs nCells (colored by nPeaks; mean ± SD).
-\
-(c) Run time vs nPeaks comparing simPIC vs simCAS (fixed nCells as in the inputs).
-\
-(d) Memory vs nPeaks comparing simPIC vs simCAS (same setup).\
-(e) Run time vs nCells comparing simPIC vs simCAS (fixed nPeaks as in the inputs; subset to ≤4k cells for clarity).
-\
-(f) Memory vs nCells comparing simPIC vs simCAS (fixed nPeaks; full range).
+```{r plot-settings}
+all_methods_order <- c(
+  "simPIC-weibull",
+  "simPIC-gamma",
+  "simPIC-ln-gamma",
+  "simPIC-pareto",
+  "scDesign3",
+  "simCAS",
+  "DiTSim",
+  "scMultiSim"
+)
 
-```{r plots}
-pa1 <- ggplot(averages, aes(x = as.factor(nCells), y = AvgExecutionTime, 
-                            label = as.character(nPeaks), 
-                            group = as.factor(nPeaks))) +
-    geom_point(aes(color = as.factor(nPeaks)), size = 3) +
-    geom_errorbar(aes(ymin = AvgExecutionTime - SDExecutionTime, 
-                    ymax = AvgExecutionTime + SDExecutionTime), width = 0.05) + 
-    geom_line(aes(color = as.factor(nPeaks)), linewidth = 1, alpha = 0.5) +
-    ggtitle("Run Time (s)") +
-    labs(x = "nCells", y = "Run Time (s)") +
-    scale_color_brewer(palette = "Set1", name = "nPeaks") +
-    theme_minimal() +
-    theme(legend.position = "none") + 
-    theme(legend.position = c(0.05, 0.95),  
-          legend.justification = c("left", "top"), 
-          legend.background = element_rect(fill = "white", 
-                                        color = "black", linewidth = 0.5))  +
-    theme(plot.title = element_text(hjust = 0.5))
+ds_levels <- c(
+  "Buquicchio",
+  "Cusanovich",
+  "Fly",
+  "PBMC5k",
+  "PBMC10k",
+  "Satpathy"
+)
 
-pa2 <- ggplot(averages, aes(x = as.factor(nCells), y = AvgMemoryUsage, 
-                            label = as.character(nPeaks), 
-                            group = as.factor(nPeaks))) +
-    geom_point(aes(color = as.factor(nPeaks)), size = 3) +
-    geom_errorbar(aes(ymin = AvgMemoryUsage - SDMemoryUsage, 
-                      ymax = AvgMemoryUsage + SDMemoryUsage),
-                  width = 0.05) +
-    geom_line(aes(color = as.factor(nPeaks)), linewidth = 1, alpha = 0.5) +
-    ggtitle("Memory usage (GB)") +
-    labs(x = "nCells", y = "Memory usage (GB)") +
-    scale_color_brewer(palette = "Set1", name = "nPeaks") +
-    theme_minimal() +
-    theme(legend.position = "none") + 
-    theme(legend.position = c(0.05, 0.95),  
-          legend.justification = c("left", "top"), 
-          legend.background = element_rect(fill = "white", 
-                                           color = "black", size = 0.5))  +
-    theme(plot.title = element_text(hjust = 0.5))
+pretty_method_labels <- c(
+  "simPIC-weibull" = "simPIC weibull",
+  "simPIC-gamma" = "simPIC gamma",
+  "simPIC-ln-gamma" = "simPIC ln-gamma",
+  "simPIC-pareto" = "simPIC pareto",
+  "scDesign3" = "scDesign3",
+  "simCAS" = "simCAS",
+  "DiTSim" = "DiTSim",
+  "scMultiSim" = "scMultiSim"
+)
 
-simcas_npeaksconst_df <- readxl::read_xlsx("../data/Figure4/simcas_memdf_100kpeaks.xlsx")
-simcas_ncellsconst_df <- readxl::read_xlsx("../data/Figure4/simcas_timeandmem_2kcells.xlsx")
+tool_colours <- c(
+  "simPIC-weibull" = "#D95F02",
+  "simPIC-gamma" = "#1B9E77",
+  "simPIC-ln-gamma" = "#7570B3",
+  "simPIC-pareto" = "#E7298A",
+  "scDesign3" = "#66A61E",
+  "simCAS" = "#E6AB02",
+  "DiTSim" = "#A6761D",
+  "scMultiSim" = "#1F78B4"
+)
 
+dataset_colours <- c(
+  "Buquicchio" = "#1B9E77",
+  "Cusanovich" = "#D95F02",
+  "Fly" = "#7570B3",
+  "PBMC5k" = "#E7298A",
+  "PBMC10k" = "#66A61E",
+  "Satpathy" = "#1F78B4"
+)
 
-simcas_avgs_npeaksconst <- simcas_npeaksconst_df %>%
-    group_by(nCells, nPeaks) %>%
-    summarise(AvgExecutionTime = mean(ExecutionTime),
-              AvgMemoryUsage = mean(MemoryUsage),
-              SDExecutionTime = sd(ExecutionTime),
-              SDMemoryUsage = sd(MemoryUsage))
-
-simcas_avgs_npeaksconst$simulator <- rep("simCAS",6)
-
-simcas_avgs_ncellsconst <- simcas_ncellsconst_df %>%
-    group_by(nCells, nPeaks) %>%
-    summarise(AvgExecutionTime = mean(ExecutionTime),
-              AvgMemoryUsage = mean(MemoryUsage),
-              SDExecutionTime = sd(ExecutionTime),
-              SDMemoryUsage = sd(MemoryUsage))
-
-simcas_avgs_ncellsconst$simulator <- rep("simCAS",4)
-
-simPIC_df <- as.data.frame(averages[c(11,12,13,14),])
-simPIC_df$simulator <- rep("simPIC",4)
-
-df <- rbind(simcas_avgs_ncellsconst,simPIC_df)
-
-df$AvgExecutionTime <- as.numeric(as.character(df$AvgExecutionTime))
-df$AvgMemoryUsage <- as.numeric(as.character(df$AvgMemoryUsage))
-df$nPeaks <- factor(df$nPeaks, levels = c(10000, 20000, 50000, 100000))
-
-pa3 <- ggplot(df, aes(x = nPeaks, y = AvgExecutionTime, color = simulator, 
-                      linetype = simulator, group = simulator)) +
-    geom_line(linetype ="solid") +
-    geom_point() +
-    geom_errorbar(aes(ymin = AvgExecutionTime - SDExecutionTime, 
-                      ymax = AvgExecutionTime + SDExecutionTime),
-                  width = 0.05, color = "black") +
-    labs(x = "nPeaks", y = "Run Time (s)", title = "Run Time (s) simPIC vs simCAS") +
-    scale_y_continuous(breaks = seq(0, max(df$AvgExecutionTime), by = 20), 
-                       limits = c(0, max(df$AvgExecutionTime) + 2))  +
-    theme_minimal() +
-    theme(legend.position = "none") +
-    theme(legend.position = c(0.05, 0.95),
-          legend.justification = c("left", "top"),
-          legend.background = element_rect(fill = "white",
-                                           color = "black", size = 1)) +
-    theme(plot.title = element_text(hjust = 0.5),
-          axis.text.x = element_text(size=14),
-          axis.text.y = element_text(size=14),
-          axis.title = element_text(size = 15, face = "bold"))+
-    scale_color_manual(values = c("simCAS" = "#984EA3", "simPIC" = "#4DAF4A"))
-
-pa4 <- ggplot(df, aes(x = nPeaks, y = AvgMemoryUsage, color = simulator, 
-                      linetype = simulator, group = simulator)) +
-    geom_line(linetype ="solid") +
-    geom_point() +
-    geom_errorbar(aes(ymin = AvgMemoryUsage - SDMemoryUsage, 
-                      ymax = AvgMemoryUsage + SDMemoryUsage),
-                  width = 0.05, color = "black") +
-    labs(x = "nPeaks", y = "Memory usage (GB)", 
-         title = "Memory usage (GB) simPIC vs simCAS") +
-    scale_y_continuous(breaks = seq(0, 8, by = 2), 
-                       limits = c(0, max(df$AvgMemoryUsage) + 1))  +
-    theme_minimal() +
-    theme(legend.position = "none") +
-    theme(legend.position = c(0.05, 0.95),
-          legend.justification = c("left", "top"),
-          legend.background = element_rect(fill = "white",
-                                           color = "black", size = 1)) +
-    theme(plot.title = element_text(hjust = 0.5),
-          axis.text.x = element_text(size=14),
-          axis.text.y = element_text(size=14),
-          axis.title = element_text(size = 15, face = "bold"))+
-    scale_color_manual(values = c("simCAS" = "#984EA3", "simPIC" = "#4DAF4A"))
-
-simPIC_mem_df <- as.data.frame(averages[c(4,9,14,19,24,29),])
-simPIC_mem_df$simulator <- rep("simPIC",6)
-
-memdf <- rbind(simcas_avgs_npeaksconst,simPIC_mem_df)
-memdf$nCells <- factor(memdf$nCells, levels = c(500,1000,2000,4000,8000,10000))
-memdf$AvgExecutionTime <- as.numeric(as.character(memdf$AvgExecutionTime))
-memdf$AvgMemoryUsage <- as.numeric(as.character(memdf$AvgMemoryUsage))
-
-# We are plotting only upto nCells=4000 
-memdf_sub <- memdf[-c(5:6,11:12),]
-
-pa5 <- ggplot(memdf_sub, aes(x = nCells, y = AvgExecutionTime, 
-                               color = simulator, 
-                               linetype = simulator, 
-                               group = simulator)) +
-    geom_line(linetype ="solid") +
-    geom_point() +
-    geom_errorbar(aes(ymin = AvgExecutionTime - SDExecutionTime, 
-                      ymax = AvgExecutionTime + SDExecutionTime),
-                  width = 0.05, color = "black") +
-    labs(x = "nCells", y = "Run Time (s)", 
-         title = "Run Time (s) simPIC vs simCAS") +
-    scale_y_continuous(breaks = seq(0, 100, 
-                                    by = 10), 
-                       limits = c(0, max(memdf_sub$AvgExecutionTime) + 8))  +
-    theme_minimal() +
-    theme(legend.position = "none") +
-    theme(legend.position = c(0.05, 0.95),
-          legend.justification = c("left", "top"),
-          legend.background = element_rect(fill = "white",
-                                           color = "black", size = 1)) +
-    theme(plot.title = element_text(hjust = 0.5),
-          axis.text.x = element_text(size=14),
-          axis.text.y = element_text(size=14),
-          axis.title = element_text(size = 15, face = "bold"))+
-    scale_color_manual(values = c("simCAS" = "#984EA3", "simPIC" = "#4DAF4A"))
-
-pa6 <- ggplot(memdf, aes(x = nCells, y = AvgMemoryUsage, 
-                         color = simulator, 
-                         linetype = simulator, group = simulator)) +
-    geom_line(linetype ="solid") +
-    geom_point() +
-    geom_errorbar(aes(ymin = AvgMemoryUsage - SDMemoryUsage, 
-                      ymax = AvgMemoryUsage + SDMemoryUsage),
-                  width = 0.05, color = "black") +
-    labs(x = "nCells", y = "Memory usage (GB)", 
-         title = "Memory usage (GB) simPIC vs simCAS") +
-    scale_y_continuous(breaks = seq(0, max(memdf$AvgMemoryUsage), by = 2), 
-                       limits = c(0, max(memdf$AvgMemoryUsage) + 1))  +
-    theme_minimal() +
-    theme(legend.position = "none") +
-    theme(legend.position = c(0.05, 0.95),
-          legend.justification = c("left", "top"),
-          legend.background = element_rect(fill = "white",
-                                           color = "black", size = 1)) +
-    theme(plot.title = element_text(hjust = 0.5),
-          axis.text.x = element_text(size=14),
-          axis.text.y = element_text(size=14),
-          axis.title = element_text(size = 15, face = "bold"))+
-    scale_color_manual(values = c("simCAS" = "#984EA3", "simPIC" = "#4DAF4A"))
+theme_pub <- function(base_size = 11) {
+  theme_bw(base_size = base_size, base_family = "Helvetica") +
+    theme(
+      panel.grid.major = element_line(colour = "grey92", linewidth = 0.25),
+      panel.grid.minor = element_blank(),
+      panel.border = element_rect(colour = "black", fill = NA, linewidth = 0.45),
+      axis.text = element_text(colour = "black"),
+      axis.title = element_text(colour = "black"),
+      plot.tag = element_text(face = "bold", size = base_size + 2),
+      plot.margin = margin(6, 6, 6, 6),
+      legend.title = element_text(size = base_size - 1),
+      legend.text = element_text(size = base_size - 1)
+    )
+}
 ```
 
-```{r, fig.width=15, fig.height=12}
-wrap_plots(list(pa1,pa2,pa3,pa4,pa5,pa6), nrow = 3, ncol=2)+ 
-    plot_annotation(tag_levels = "a") & 
-    theme(plot.tag = element_text(face = "bold"))
+### Panel A
 
+```{r panel-a, fig.width=7, fig.height=5.5}
+panelA_df <- overall_composite |>
+  mutate(
+    method = factor(method, levels = all_methods_order),
+    dataset = factor(dataset, levels = ds_levels)
+  ) |>
+  group_by(method) |>
+  mutate(method_median = median(overall_composite_rank, na.rm = TRUE)) |>
+  ungroup() |>
+  mutate(method = fct_reorder(method, method_median, .desc = FALSE))
+
+pA <- ggplot(panelA_df, aes(x = overall_composite_rank, y = method)) +
+  geom_boxplot(
+    aes(fill = method),
+    width = 0.62,
+    outlier.shape = NA,
+    alpha = 0.82,
+    linewidth = 0.35,
+    color = "black"
+  ) +
+  geom_quasirandom(
+    aes(color = dataset),
+    width = 0.16,
+    size = 1.15,
+    alpha = 0.82,
+    varwidth = FALSE
+  ) +
+  stat_summary(
+    fun = median,
+    geom = "point",
+    shape = 95,
+    size = 5,
+    color = "black"
+  ) +
+  scale_fill_manual(values = tool_colours[names(tool_colours) %in% levels(panelA_df$method)]) +
+  scale_color_manual(values = dataset_colours, name = "Dataset") +
+  scale_y_discrete(labels = pretty_method_labels) +
+  guides(fill = "none") +
+  labs(
+    tag = "A",
+    x = "Overall composite rank \n(lower = better)",
+    y = NULL
+  ) +
+  theme_pub(base_size = 12) +
+  theme(legend.position = "bottom")
+
+pA
+```
+
+### Panel B
+
+```{r panel-b, fig.width=8, fig.height=5.5}
+paired_results <- paired_results |>
+  arrange(median_diff) |>
+  mutate(comparison = factor(comparison, levels = rev(comparison)))
+
+x_text <- max(
+  c(paired_results$ci_high, paired_results$median_diff),
+  na.rm = TRUE
+) + 0.25
+
+pB <- ggplot(paired_results, aes(x = median_diff, y = comparison, color = simPIC_method)) +
+  geom_vline(xintercept = 0, linetype = 2, color = "grey50", linewidth = 0.5) +
+  geom_segment(
+    aes(x = ci_low, xend = ci_high, yend = comparison),
+    linewidth = 1.1,
+    lineend = "round"
+  ) +
+  geom_point(size = 3.2) +
+  geom_text(
+    aes(
+      x = x_text,
+      label = paste0(
+        "FDR=",
+        ifelse(is.na(padj), "NA", formatC(padj, format = "e", digits = 1)),
+        ", n=",
+        n_celltypes
+      )
+    ),
+    hjust = 0,
+    size = 3,
+    color = "black"
+  ) +
+  scale_color_manual(
+    values = tool_colours[
+      names(tool_colours) %in% unique(as.character(paired_results$simPIC_method))
+    ]
+  ) +
+  labs(
+    tag = "B",
+    x = "Median paired difference in overall composite rank",
+    y = NULL
+  ) +
+  coord_cartesian(clip = "off") +
+  theme_pub(base_size = 11) +
+  theme(
+    legend.position = "none",
+    plot.margin = margin(5.5, 95, 5.5, 5.5)
+  )
+
+pB
+```
+
+### Combined Manuscript Figure
+
+```{r figure4-combined, fig.width=14, fig.height=8}
+wrap_plots(pA, pB, ncol = 2) +
+  plot_annotation(
+    theme = theme(
+      plot.tag = element_text(face = "bold", size = 14),
+      plot.tag.position = c(0, 1)
+    )
+  )
 ```

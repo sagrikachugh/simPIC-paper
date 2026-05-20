@@ -1,0 +1,215 @@
+Dataset	Celltype	Tool	PeakRAM_Mb	RunTime_sec	nCells	nPeaks
+Cusanovich	Astrocytes	DiTSim	4474.88	1006.8	363	36496
+Cusanovich	Astrocytes	scDesign3	62603	8487	363	36496
+Cusanovich	Astrocytes	scMultiSim	4206.035	59.48363	363	36496
+Cusanovich	Astrocytes	simCAS	1192.460938	208.2	363	36496
+Cusanovich	Astrocytes	simPIC-gamma	1521.5	4.332	363	36496
+Cusanovich	Astrocytes	simPIC-lngamma	1521.4	11.175	363	36496
+Cusanovich	Astrocytes	simPIC-Pareto	1521.4	2.909	363	36496
+Cusanovich	Astrocytes	simPIC-weibull	1521.4	3.122	363	36496
+PBMC10k	B_cell_progenitor	DiTSim	4597.76	776.4	203	97785
+PBMC10k	B_cell_progenitor	scDesign3	443626.8	252284	203	97785
+PBMC10k	B_cell_progenitor	scMultiSim	26767.32633	141.2670226	203	97785
+PBMC10k	B_cell_progenitor	simCAS	1663.097656	195.7	203	97785
+PBMC10k	B_cell_progenitor	simPIC-gamma	2289.6	8.214	203	97785
+PBMC10k	B_cell_progenitor	simPIC-lngamma	2548.4	16.634	203	97785
+PBMC10k	B_cell_progenitor	simPIC-Pareto	2286.5	4.595	203	97785
+PBMC10k	B_cell_progenitor	simPIC-weibull	2289.4	5.63	203	97785
+Fly Brain	Capa	DiTSim	4403.2	732	216	42196
+Fly Brain	Capa	scDesign3	94504.9	5732.89	216	42196
+Fly Brain	Capa	scMultiSim	5250.639	45.63187	216	42196
+Fly Brain	Capa	simCAS	894.921875	67.02	216	42196
+Fly Brain	Capa	simPIC-gamma	1048.1	4.442	216	42196
+Fly Brain	Capa	simPIC-lngamma	1369.4	13.414	216	42196
+Fly Brain	Capa	simPIC-Pareto	1048.1	2.43	216	42196
+Fly Brain	Capa	simPIC-weibull	1048.1	2.851	216	42196
+Fly Brain	CB_Type_I_NB	DiTSim	4382.72	704.4	205	43759
+Fly Brain	CB_Type_I_NB	scDesign3	101395.8	6446.173	205	43759
+Fly Brain	CB_Type_I_NB	scMultiSim	5609.701	44.69303	205	43759
+Fly Brain	CB_Type_I_NB	simCAS	817.6484375	43.45	205	43759
+Fly Brain	CB_Type_I_NB	simPIC-gamma	1032.4	4.522	205	43759
+Fly Brain	CB_Type_I_NB	simPIC-lngamma	1032.2	6.856	205	43759
+Fly Brain	CB_Type_I_NB	simPIC-Pareto	1032.2	2.543	205	43759
+Fly Brain	CB_Type_I_NB	simPIC-weibull	1032.4	2.932	205	43759
+PBMC10k	CD14_Monocytes	DiTSim	9605.12	6190.2	2201	106967
+PBMC5k	CD14_Monocytes	DiTSim	5713.92	3650.4	1768	56279
+PBMC10k	CD14_Monocytes	scDesign3	589696.9	373879	2201	106967
+PBMC5k	CD14_Monocytes	scDesign3	174225.5	33438.8	1768	56279
+PBMC10k	CD14_Monocytes	scMultiSim	40890.12065	2293.929501	2201	106967
+PBMC5k	CD14_Monocytes	scMultiSim	12803.47907	965.0849822	1768	56279
+PBMC10k	CD14_Monocytes	simCAS	14414.72656	474.02	2201	106967
+PBMC5k	CD14_Monocytes	simCAS	4497.875	114.94	1768	56279
+PBMC10k	CD14_Monocytes	simPIC-gamma	9844.2	37.32	2201	106967
+PBMC5k	CD14_Monocytes	simPIC-gamma	10063.2	19.172	1768	56279
+PBMC10k	CD14_Monocytes	simPIC-lngamma	9844.2	44.109	2201	106967
+PBMC5k	CD14_Monocytes	simPIC-lngamma	10063.1	21.459	1768	56279
+PBMC10k	CD14_Monocytes	simPIC-Pareto	9844.4	32.357	2201	106967
+PBMC5k	CD14_Monocytes	simPIC-Pareto	10063.3	13.382	1768	56279
+PBMC10k	CD14_Monocytes	simPIC-weibull	9844.3	35.349	2201	106967
+PBMC5k	CD14_Monocytes	simPIC-weibull	10063.1	13.816	1768	56279
+Satpathy	CD34_Progenitor	DiTSim	58972.16	32164.8	14633	175151
+Satpathy	CD34_Progenitor	scDesign3	793294.6	278766.9	14633	175151
+Satpathy	CD34_Progenitor	scMultiSim	190408.05	174884.21	14633	175151
+Satpathy	CD34_Progenitor	simCAS	65469.48047	77.3	14633	175151
+Satpathy	CD34_Progenitor	simPIC-gamma	112963	277.175	14633	175151
+Satpathy	CD34_Progenitor	simPIC-lngamma	60473.5	146.436	14633	175151
+Satpathy	CD34_Progenitor	simPIC-Pareto	58001.9	142.6	14633	175151
+Satpathy	CD34_Progenitor	simPIC-weibull	102227.9	277.175	14633	175151
+PBMC10k	CD4_Memory	DiTSim	9144.32	7445.4	2419	83919
+PBMC5k	CD4_Memory	DiTSim	4751.36	1487.4	641	47538
+PBMC10k	CD4_Memory	scDesign3	379406.4	162105.4	2419	83919
+PBMC5k	CD4_Memory	scDesign3	107083.3	16451.2	641	47538
+PBMC10k	CD4_Memory	scMultiSim	27634.12268	2715.371507	2419	83919
+PBMC5k	CD4_Memory	scMultiSim	7448.200035	153.1121485	641	47538
+PBMC10k	CD4_Memory	simCAS	13528.07031	721.48	2419	83919
+PBMC5k	CD4_Memory	simCAS	1695.664063	41.06	641	47538
+PBMC10k	CD4_Memory	simPIC-gamma	9906.7	30.789	2419	83919
+PBMC5k	CD4_Memory	simPIC-gamma	3513.7	7.279	641	47538
+PBMC10k	CD4_Memory	simPIC-lngamma	9906.7	37.059	2419	83919
+PBMC5k	CD4_Memory	simPIC-lngamma	3509.7	16.003	641	47538
+PBMC10k	CD4_Memory	simPIC-Pareto	9906.7	28.044	2419	83919
+PBMC5k	CD4_Memory	simPIC-Pareto	3497.7	5.489	641	47538
+PBMC10k	CD4_Memory	simPIC-weibull	9906.6	28.848	2419	83919
+PBMC5k	CD4_Memory	simPIC-weibull	3512.6	6.04	641	47538
+PBMC10k	CD4_Naive	DiTSim	4761.6	1074.6	1033	78962
+PBMC5k	CD4_Naive	DiTSim	4546.56	1126.8	432	45140
+PBMC10k	CD4_Naive	scDesign3	308960.5	96522.5	1033	78962
+PBMC5k	CD4_Naive	scDesign3	99063.6	15600	432	45140
+PBMC10k	CD4_Naive	scMultiSim	20356.43616	579.3470335	1033	78962
+PBMC5k	CD4_Naive	scMultiSim	6385.24762	91.09556603	432	45140
+PBMC10k	CD4_Naive	simCAS	2263.027344	515.16	1033	78962
+PBMC5k	CD4_Naive	simCAS	1232.882813	13.91	432	45140
+PBMC10k	CD4_Naive	simPIC-gamma	9382.5	15.934	1033	78962
+PBMC5k	CD4_Naive	simPIC-gamma	2250.5	5.546	432	45140
+PBMC10k	CD4_Naive	simPIC-lngamma	9377.5	21.934	1033	78962
+PBMC5k	CD4_Naive	simPIC-lngamma	2249.1	8.978	432	45140
+PBMC10k	CD4_Naive	simPIC-Pareto	9371.1	11.86	1033	78962
+PBMC5k	CD4_Naive	simPIC-Pareto	2239.5	3.975	432	45140
+PBMC10k	CD4_Naive	simPIC-weibull	9381.9	12.671	1033	78962
+PBMC5k	CD4_Naive	simPIC-weibull	2249.7	4.445	432	45140
+PBMC10k	CD8_Effector	DiTSim	5703.68	2491.8	866	81813
+PBMC5k	CD8_Effector	DiTSim	4669.44	1281.6	505	51493
+PBMC10k	CD8_Effector	scDesign3	366158.4	134839.5	866	81813
+PBMC5k	CD8_Effector	scDesign3	124513.9	21045.5	505	51493
+PBMC10k	CD8_Effector	scMultiSim	21147.93523	418.5018394	866	81813
+PBMC5k	CD8_Effector	scMultiSim	8322.562813	126.582159	505	51493
+PBMC10k	CD8_Effector	simCAS	4319.554688	51.11	866	81813
+PBMC5k	CD8_Effector	simCAS	1540.800781	16.45	505	51493
+PBMC10k	CD8_Effector	simPIC-gamma	8154.2	13.459	866	81813
+PBMC5k	CD8_Effector	simPIC-gamma	3003.9	8.405	505	51493
+PBMC10k	CD8_Effector	simPIC-lngamma	8148.7	23.604	866	81813
+PBMC5k	CD8_Effector	simPIC-lngamma	3001.2	15.871	505	51493
+PBMC10k	CD8_Effector	simPIC-Pareto	8138.9	10.612	866	81813
+PBMC5k	CD8_Effector	simPIC-Pareto	2985.5	5.12	505	51493
+PBMC10k	CD8_Effector	simPIC-weibull	8153.4	11.336	866	81813
+PBMC5k	CD8_Effector	simPIC-weibull	3002.5	5.759	505	51493
+PBMC10k	CD8_Naive	DiTSim	4833.28	1167	440	84291
+PBMC5k	CD8_Naive	DiTSim	4341.76	833.4	278	43410
+Satpathy	CD8_Naive	DiTSim	6696.96	4117.2	1945	83386
+PBMC10k	CD8_Naive	scDesign3	329491.3	170609.1	440	84291
+PBMC5k	CD8_Naive	scDesign3	104402.8	15302.7	278	43410
+Satpathy	CD8_Naive	scDesign3	362715.5	188450.2	1945	83386
+PBMC10k	CD8_Naive	scMultiSim	20845.12184	207.9753206	440	84291
+PBMC5k	CD8_Naive	scMultiSim	5656.965027	55.56722975	278	43410
+Satpathy	CD8_Naive	scMultiSim	25681.273	1367.75425	1945	83386
+PBMC10k	CD8_Naive	simCAS	2196.53125	188.69	440	84291
+PBMC5k	CD8_Naive	simCAS	1149.933594	176.28	278	43410
+Satpathy	CD8_Naive	simCAS	6853.171875	172.13	1945	83386
+PBMC10k	CD8_Naive	simPIC-gamma	4269.6	9.287	440	84291
+PBMC5k	CD8_Naive	simPIC-gamma	1392.8	4.63	278	43410
+Satpathy	CD8_Naive	simPIC-gamma	10096.4	23.496	1945	83386
+PBMC10k	CD8_Naive	simPIC-lngamma	4267.1	20.068	440	84291
+PBMC5k	CD8_Naive	simPIC-lngamma	1392.1	9.099	278	43410
+Satpathy	CD8_Naive	simPIC-lngamma	10096.4	33.536	1945	83386
+PBMC10k	CD8_Naive	simPIC-Pareto	4263.1	6.236	440	84291
+PBMC5k	CD8_Naive	simPIC-Pareto	1388.3	3.058	278	43410
+Satpathy	CD8_Naive	simPIC-Pareto	10096.4	19.841	1945	83386
+PBMC10k	CD8_Naive	simPIC-weibull	4269.3	7.141	440	84291
+PBMC5k	CD8_Naive	simPIC-weibull	1392.4	3.428	278	43410
+Satpathy	CD8_Naive	simPIC-weibull	10096.4	20.457	1945	83386
+Cusanovich	Cerebellar_Cerebellum_granule_cells	DiTSim	4915.2	2338.2	1091	37376
+Cusanovich	Cerebellar_Cerebellum_granule_cells	scDesign3	76127.8	11788.3	1091	37376
+Cusanovich	Cerebellar_Cerebellum_granule_cells	scMultiSim	5538.392	279.49644	1091	37376
+Cusanovich	Cerebellar_Cerebellum_granule_cells	simCAS	2533.773438	915.4	1091	37376
+Cusanovich	Cerebellar_Cerebellum_granule_cells	simPIC-gamma	4675.8	7.43	1091	37376
+Cusanovich	Cerebellar_Cerebellum_granule_cells	simPIC-lngamma	4675.8	15.048	1091	37376
+Cusanovich	Cerebellar_Cerebellum_granule_cells	simPIC-Pareto	4675.8	5.914	1091	37376
+Cusanovich	Cerebellar_Cerebellum_granule_cells	simPIC-weibull	4675.8	6.124	1091	37376
+PBMC5k	Double_negative_T_cell	DiTSim	4464.64	851.4	286	46534
+PBMC5k	Double_negative_T_cell	scDesign3	119754.3	14656.3	286	46534
+PBMC5k	Double_negative_T_cell	scMultiSim	6471.406006	62.80911303	286	46534
+PBMC5k	Double_negative_T_cell	simCAS	997.8789063	43.08	286	46534
+PBMC5k	Double_negative_T_cell	simPIC-gamma	1536.5	5.488	286	46534
+PBMC5k	Double_negative_T_cell	simPIC-lngamma	1535.7	8.706	286	46534
+PBMC5k	Double_negative_T_cell	simPIC-Pareto	1527.6	3.187	286	46534
+PBMC5k	Double_negative_T_cell	simPIC-weibull	1535.9	3.677	286	46534
+Cusanovich	Kidney_Podocytes	DiTSim	4546.56	1149	447	40426
+Cusanovich	Kidney_Podocytes	scDesign3	76880.8	12294.3	447	40426
+Cusanovich	Kidney_Podocytes	scMultiSim	5229.818	83.895	447	40426
+Cusanovich	Kidney_Podocytes	simCAS	1364.859375	345.3	447	40426
+Cusanovich	Kidney_Podocytes	simPIC-gamma	2074.8	5.204	447	40426
+Cusanovich	Kidney_Podocytes	simPIC-lngamma	2074.8	17.838	447	40426
+Cusanovich	Kidney_Podocytes	simPIC-Pareto	2074.8	3.567	447	40426
+Cusanovich	Kidney_Podocytes	simPIC-weibull	2074.8	3.757	447	40426
+Cusanovich	Kidney_Proximaltubule	DiTSim	7628.8	5345.4	2565	85796
+Cusanovich	Kidney_Proximaltubule	scDesign3	397634	110673.1	2565	85796
+Cusanovich	Kidney_Proximaltubule	scMultiSim	29211.129	3097.1425	2565	85796
+Cusanovich	Kidney_Proximaltubule	simCAS	9343.101563	1065.52	2565	85796
+Cusanovich	Kidney_Proximaltubule	simPIC-gamma	8659.3	30.14	2565	85796
+Cusanovich	Kidney_Proximaltubule	simPIC-lngamma	10059.2	43.891	2565	85796
+Cusanovich	Kidney_Proximaltubule	simPIC-Pareto	10059	25.845	2565	85796
+Cusanovich	Kidney_Proximaltubule	simPIC-weibull	10666.7	27.142	2565	85796
+Buquicchio	Liver_TRM	DiTSim	8826.88	9063	4618	92542
+Buquicchio	Liver_TRM	scDesign3	252627	20144.07	4618	92542
+Buquicchio	Liver_TRM	scMultiSim	23773.995	5096.21216	4618	92542
+Buquicchio	Liver_TRM	simCAS	12381.30469	733.77	4618	92542
+Buquicchio	Liver_TRM	simPIC-gamma	13916.4	37.32	4618	92542
+Buquicchio	Liver_TRM	simPIC-lngamma	11833.3	46.378	4618	92542
+Buquicchio	Liver_TRM	simPIC-Pareto	11833.3	35.456	4618	92542
+Buquicchio	Liver_TRM	simPIC-weibull	11833.4	35.689	4618	92542
+Satpathy	Monocytes	DiTSim	8407.04	4264.8	1868	144533
+Satpathy	Monocytes	scMultiSim	67866.259	3613.95837	1868	144533
+Satpathy	Monocytes	simCAS	11126.63672	160.49	1868	144533
+Satpathy	Monocytes	simPIC-gamma	12945.1	38.002	1868	144533
+Satpathy	Monocytes	simPIC-lngamma	10927.1	50.428	1868	144533
+Satpathy	Monocytes	simPIC-Pareto	11572.7	31.481	1868	144533
+Satpathy	Monocytes	simPIC-weibull	12244.8	33.705	1868	144533
+PBMC10k	NK_dim	DiTSim	5365.76	1817.4	760	91594
+PBMC10k	NK_dim	scDesign3	100899	18859.6	760	91594
+PBMC10k	NK_dim	scMultiSim	25684.24503	430.1094513	760	91594
+PBMC10k	NK_dim	simCAS	3275.960938	24.54	760	91594
+PBMC10k	NK_dim	simPIC-gamma	8008.9	13.389	760	91594
+PBMC10k	NK_dim	simPIC-lngamma	8003.9	19.666	760	91594
+PBMC10k	NK_dim	simPIC-Pareto	7994	10.133	760	91594
+PBMC10k	NK_dim	simPIC-weibull	8008.2	10.991	760	91594
+Fly Brain	OL_neuroepi	DiTSim	4444.16	852.6	274	49296
+Fly Brain	OL_neuroepi	scDesign3	128697.3	8281.88	274	49296
+Fly Brain	OL_neuroepi	scMultiSim	7197.758	68.08343	274	49296
+Fly Brain	OL_neuroepi	simCAS	1071.167969	87.76	274	49296
+Fly Brain	OL_neuroepi	simPIC-gamma	1552.9	5.045	274	49296
+Fly Brain	OL_neuroepi	simPIC-lngamma	1552.7	11.315	274	49296
+Fly Brain	OL_neuroepi	simPIC-Pareto	1552.7	3.043	274	49296
+Fly Brain	OL_neuroepi	simPIC-weibull	1552.9	4.4	274	49296
+Fly Brain	OL_Type_I_NB	DiTSim	4444.16	925.2	323	42926
+Fly Brain	OL_Type_I_NB	scDesign3	99242	5950.49	323	42926
+Fly Brain	OL_Type_I_NB	scMultiSim	5619.045	66.57205	323	42926
+Fly Brain	OL_Type_I_NB	simCAS	1045.917969	61.62	323	42926
+Fly Brain	OL_Type_I_NB	simPIC-gamma	1593.4	5.01	323	42926
+Fly Brain	OL_Type_I_NB	simPIC-lngamma	1593.1	7.276	323	42926
+Fly Brain	OL_Type_I_NB	simPIC-Pareto	1593.1	3.049	323	42926
+Fly Brain	OL_Type_I_NB	simPIC-weibull	1593.4	3.422	323	42926
+Satpathy	Regulatory_T_cells	DiTSim	7884.8	5388.6	2598	92542
+Satpathy	Regulatory_T_cells	scMultiSim	33317.952	2573.85038	2598	92542
+Satpathy	Regulatory_T_cells	simCAS	9945.382813	117.38	2598	92542
+Satpathy	Regulatory_T_cells	simPIC-gamma	10325.9	32.884	2598	92542
+Satpathy	Regulatory_T_cells	simPIC-lngamma	10325.8	37.301	2598	92542
+Satpathy	Regulatory_T_cells	simPIC-Pareto	10325.7	26.873	2598	92542
+Satpathy	Regulatory_T_cells	simPIC-weibull	10325.8	29.594	2598	92542
+Cusanovich	Spleen_Bcells	DiTSim	6359.04	4460.4	2197	62219
+Cusanovich	Spleen_Bcells	scDesign3	192026.7	39848.3	2197	62219
+Cusanovich	Spleen_Bcells	scMultiSim	16270.521	1373.00084	2197	62219
+Cusanovich	Spleen_Bcells	simCAS	5886.953125	146.1	2197	62219
+Cusanovich	Spleen_Bcells	simPIC-gamma	10086.3	20.755	2197	62219
+Cusanovich	Spleen_Bcells	simPIC-lngamma	10086.3	28.973	2197	62219
+Cusanovich	Spleen_Bcells	simPIC-Pareto	10086.3	18.062	2197	62219
+Cusanovich	Spleen_Bcells	simPIC-weibull	10086.5	18.389	2197	62219

@@ -1,0 +1,27 @@
+Creative Commons Attribution 4.0 International
+
+SPDX-License-Identifier: CC-BY-4.0
+
+Except where otherwise indicated, the companion manuscript analysis
+materials in this repository are licensed under the Creative Commons
+Attribution 4.0 International License (CC BY 4.0).
+
+This includes the code, processed data, documentation, and generated
+analysis outputs provided here to reproduce the manuscript figures.
+
+You are free to share and adapt the licensed material for any purpose,
+provided that appropriate credit is given, a link to the license is
+provided, and any changes are indicated.
+
+Full license text:
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Human-readable summary:
+https://creativecommons.org/licenses/by/4.0/
+
+The simPIC R package itself is distributed separately under the GNU
+General Public License version 3.0 (GPL-3.0):
+https://github.com/sagrikachugh/simPIC
+
+Third-party libraries and generated site dependencies included in this
+repository retain their original licenses.

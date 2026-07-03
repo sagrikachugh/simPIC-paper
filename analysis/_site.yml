@@ -15,7 +15,7 @@ navbar:
       href: Figure6.html
   right:
     - icon: fa-github
-      href:
+      href: https://github.com/sagrikachugh/simPIC-paper
 output: 
   distill::distill_article:
     toc: true
